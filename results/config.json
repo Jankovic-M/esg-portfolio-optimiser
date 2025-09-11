@@ -1,0 +1,38 @@
+{
+  "dates": {
+    "price_start": "2022-01-01",
+    "price_end": "2025-08-31",
+    "backtest_start": "2022-02-28",
+    "backtest_end": "2025-08-31"
+  },
+  "seed": 42,
+  "solver_default": "cvxpy",
+  "lookback_months": 12,
+  "cost_bps": 10,
+  "esg_floor": "median",
+  "sector_cap": 0.22,
+  "tiered_caps": {
+    "q4": 0.07,
+    "q3": 0.055,
+    "q2": 0.045,
+    "q1": 0.03
+  },
+  "lambda_risk": 7.0,
+  "lambda_esg": 0.015,
+  "eta_entropy": 0.004,
+  "lambda_to": 0.005,
+  "paths": {
+    "base": "/content/esg-portfolio-optimiser",
+    "plots": "/content/esg-portfolio-optimiser/plots",
+    "results": "/content/esg-portfolio-optimiser/results",
+    "package_versions": "/content/esg-portfolio-optimiser/results/package_versions.txt",
+    "prices_file": "/content/esg-portfolio-optimiser/results/prices.csv",
+    "monthly_returns_file": "/content/esg-portfolio-optimiser/results/monthly_returns.csv",
+    "estimates_file": "/content/esg-portfolio-optimiser/results/estimates_last_window.npz",
+    "esg_scores_file": "/content/esg-portfolio-optimiser/results/esg_scores.csv",
+    "backtest_file": "/content/esg-portfolio-optimiser/results/esg_results.csv",
+    "metrics_file": "/content/esg-portfolio-optimiser/results/summary_metrics.csv",
+    "log_file": "/content/esg-portfolio-optimiser/results/data_issues.log"
+  },
+  "generated_at": "2025-09-11 22:56:53 BST"
+}
