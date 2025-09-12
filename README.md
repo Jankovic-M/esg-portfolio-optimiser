@@ -1,5 +1,5 @@
 # ESG-Enhanced FTSE 100 Portfolio Optimiser
-Reproducible Colab project that builds a long-only, ESG constrained, Sharpe maximising portfolio on the FTSE 100. Includes a monthly backtest, robust data fallbacks and a one page memo.
+Reproducible Colab project that builds a long-only, ESG constrained, Sharpe maximising portfolio on the FTSE 100. Includes a monthly backtest and robust data fallbacks.
 
 ## Results snapshot (full window)
 | Metric | Portfolio | Benchmark (FTSE) |
