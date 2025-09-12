@@ -35,30 +35,8 @@ Reproducible Colab project that builds a long-only, ESG constrained, Sharpe maxi
 
 ## Reproduce in Colab
 !python /content/esg_portfolio.py --solver cvxpy --sector_cap 0.25 --lambda_to 0.005
+
 (Then run Steps 8–10 to build metrics, plots and the PDF memo)
-
-## Project structure
-
-```text
-esg-portfolio-optimiser/
-├─ esg_portfolio.py
-├─ README.md
-├─ .gitignore
-├─ plots/
-│  ├─ efficient_frontier.png
-│  ├─ esg_sharpe.png
-│  ├─ returns.png
-│  └─ weights.png
-└─ results/
-   ├─ prices.csv
-   ├─ monthly_returns.csv
-   ├─ estimates_last_window.npz
-   ├─ esg_scores.csv
-   ├─ esg_results.csv
-   ├─ summary_metrics.csv
-   ├─ esg_memo.pdf
-   └─ package_versions.txt
-```
 
 ## Notes
 
@@ -73,7 +51,7 @@ esg-portfolio-optimiser/
 - Portfolio must meet an ESG floor at the median score
 
 ### Optimisation (cvxpy)
-- Balance **expected return** vs **risk** (variance) with three nudges:
+- Balance expected return vs risk (variance) with three nudges:
   - Tilt toward higher ESG names
   - Diversification term to reduce concentration
   - Light penalty on month to month turnover
