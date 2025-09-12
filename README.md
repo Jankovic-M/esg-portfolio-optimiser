@@ -1,5 +1,5 @@
 # ESG-Enhanced FTSE 100 Portfolio Optimiser
-Reproducible Colab project that builds a long-only, ESG-constrained, Sharpe-maximising portfolio on the FTSE 100. Includes a monthly backtest, robust data fallbacks, and a one-page memo.
+Reproducible Colab project that builds a long-only, ESG constrained, Sharpe maximising portfolio on the FTSE 100. Includes a monthly backtest, robust data fallbacks and a one page memo.
 
 ## Results snapshot (full window)
 | Metric | Portfolio | Benchmark (FTSE) |
@@ -11,8 +11,20 @@ Reproducible Colab project that builds a long-only, ESG-constrained, Sharpe-maxi
 | Cum. return | **67.05%** | 19.81% |
 | Hit ratio | **68.75%** | 59.38% |
 
-## Key chart
-![Cumulative returns](plots/returns.png)
+## Results charts
+
+<p align="center">
+  <img src="plots/returns.png" alt="Cumulative returns — growth of £1" width="85%">
+</p>
+
+<p align="center">
+  <img src="plots/weights.png" alt="Top portfolio weights (last rebalance)" width="48%">
+  <img src="plots/esg_sharpe.png" alt="ESG vs per-name Sharpe (backtest window)" width="48%">
+</p>
+
+<p align="center">
+  <img src="plots/efficient_frontier.png" alt="Efficient frontier (last estimation window)" width="62%">
+</p>
 
 ## Method summary
 - Universe: FTSE 100 (Wikipedia scrape with static fallback). Prices via Yahoo Finance
@@ -53,20 +65,20 @@ esg-portfolio-optimiser/
 ### Data
 - Yahoo-adjusted prices at month end (Europe/London)
 - FTSE 100 universe (Wikipedia with a static fallback), some survivorship bias
-- Drop names with >10% missing; fill small gaps (≤5 days) forward/back
+- Drop names with >10% missing, fill small gaps (≤5 days) forward/back
 
 ### ESG proxy
 - Prefer Yahoo sustainability metrics when available, otherwise use inverse trailing P/E
-- P/E median-imputed if missing, winsorised to [3, 40], then scaled to 0–100
+- P/E median attributed if missing, winsorised to [3, 40], then scaled to 0–100
 - Portfolio must meet an ESG floor at the median score
 
 ### Optimisation (cvxpy)
 - Balance **expected return** vs **risk** (variance) with three nudges:
-  - Tilt toward higher-ESG names
+  - Tilt toward higher ESG names
   - Diversification term to reduce concentration
-  - Light penalty on month-to-month turnover
+  - Light penalty on month to month turnover
 - Long-only, fully invested, tiered per-name caps by ESG quartile, sector cap 22% (relaxable to 27% when coverage allows)
-- Two-stage solve (Top K support) with small cap relaxations if needed
+- Two stage solve (Top K support) with small cap relaxations if needed
 - PyPortfolioOpt baseline included for comparison
 
 ### Backtest
@@ -74,7 +86,7 @@ esg-portfolio-optimiser/
 - Benchmark: FTSE100 (fallback ISF.L) aligned to the result dates
 
 ### Limitations
-- Sustainability coverage can be sparse; inverse P/E is a coarse proxy
+- Sustainability coverage can be sparse, inverse P/E is a coarse proxy
 - No modelling of taxes, stamp duty, borrow costs, liquidity or FX
 - Results can change as vendors revise data
 
