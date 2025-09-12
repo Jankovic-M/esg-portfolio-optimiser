@@ -26,12 +26,17 @@ Reproducible Colab project that builds a long-only, ESG-constrained, Sharpe-maxi
 (Then run Steps 8–10 to build metrics, plots and the PDF memo.)
 
 ## Project structure
-/content/esg-portfolio-optimiser/
+
+```text
+.
+├─ esg_portfolio.py
+├─ README.md
+├─ .gitignore
 ├─ plots/
 │  ├─ efficient_frontier.png
 │  ├─ esg_sharpe.png
-│  ├─ weights.png
-│  └─ returns.png
+│  ├─ returns.png
+│  └─ weights.png
 └─ results/
    ├─ prices.csv
    ├─ monthly_returns.csv
