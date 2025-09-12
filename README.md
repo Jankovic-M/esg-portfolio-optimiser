@@ -36,7 +36,7 @@ Reproducible Colab project that builds a long-only, ESG constrained, Sharpe maxi
 ## Reproduce in Colab
 !python /content/esg_portfolio.py --solver cvxpy --sector_cap 0.25 --lambda_to 0.005
 
-(Then run Steps 8–10 to build metrics, plots and the PDF memo)
+(Then run Steps 8 and 9 to build metrics and plots)
 
 ## Notes
 
