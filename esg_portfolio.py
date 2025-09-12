@@ -38,7 +38,7 @@ def log_issue(tag, issue, action):
     with open(LOG_PATH, "a") as f:
         f.write(f"{datetime.now(LDN).strftime('%Y-%m-%d %H:%M')} | {tag} | {issue} | {action}\n")
 
-# ---------- Universe ----------
+# Universe
 FALLBACK = [
  "AZN.L","SHEL.L","HSBA.L","REL.L","RIO.L","GSK.L","BATS.L","BP.L","GLEN.L","DGE.L","ULVR.L","LSEG.L","LLOY.L","BARC.L",
  "AAL.L","NG.L","SSE.L","CNA.L","IMB.L","BA.L","PRU.L","AV.L","STAN.L","AHT.L","WPP.L","ABF.L","ADM.L","BNZL.L","SVT.L",
@@ -59,7 +59,7 @@ def get_universe():
     pd.Series(sorted(set(FALLBACK)), name="ticker").to_csv(uni_csv, index=False)
     return sorted(set(FALLBACK))
 
-# ---------- Prices ----------
+# Prices 
 def _extract_adj_close(df, syms):
     if df is None or len(df)==0:
         return pd.DataFrame()
@@ -126,7 +126,7 @@ def download_prices(tickers, start, end, batch=10, sleep_s=1.0):
     print(f"[{now()}] Cleaned prices: {prices.shape}  (filled {before-after} NaNs)  saved → {out}")
     return prices, drop
 
-# ---------- ESG ----------
+# ESG
 def _flatten_sustainability(sus_df):
     if sus_df is None or (hasattr(sus_df, "empty") and sus_df.empty):
         return np.nan
@@ -206,7 +206,7 @@ def compute_esg(tickers):
     print(f"[{now()}] ESG saved → {RESULTS/'esg_scores.csv'}  |  median={np.nanmedian(esg_final):.2f}")
     return esg_final
 
-# ---------- Estimates ----------
+# Estimates
 def monthly_returns(prices):
     mpx = prices.resample("ME").last()
     rets = mpx.pct_change().dropna(how="all")
@@ -220,7 +220,7 @@ def estimates_from_window(win_rets):
     np.fill_diagonal(S.values, np.diag(S) + 1e-6)
     return mu, S
 
-# ---------- Sector map ----------
+# Sector map 
 def build_sector_map(tickers):
     m = {}
     for t in tickers:
@@ -233,7 +233,7 @@ def build_sector_map(tickers):
             m[t] = sec.strip()
     return m
 
-# ---------- Optimisers ----------
+# Optimisers
 def optimise_pypfopt(mu, S, esg, per_cap, esg_floor):
     if EfficientFrontier is None:
         raise RuntimeError("PyPortfolioOpt not available.")
@@ -318,7 +318,7 @@ def optimise_cvxpy(mu, S, esg, sector_map, *,
     wv = wv/wv.sum() if wv.sum()>0 else wv
     return pd.Series(wv, index=names)
 
-# ---------- Backtest ----------
+# Backtest 
 def backtest(solver, prices, esg_series, start_dt, end_dt, lookback_m,
              per_cap, sector_cap, cost_bps, locks, ranges, lambda_to, lambda_track):
     mpx = prices.resample("ME").last()
@@ -367,7 +367,7 @@ def backtest(solver, prices, esg_series, start_dt, end_dt, lookback_m,
     df.to_csv(RESULTS/"esg_results.csv", index=False)
     return df
 
-# ---------- CLI ----------
+# CLI
 def main():
     p = argparse.ArgumentParser(description="ESG-Enhanced FTSE100 Optimiser (advanced cvxpy)")
     p.add_argument("--solver", choices=["cvxpy","pypfopt"], default="cvxpy")
