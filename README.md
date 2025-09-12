@@ -1,7 +1,7 @@
 # ESG-Enhanced FTSE 100 Portfolio Optimiser
-Reproducible Colab project that builds a long-only, ESG constrained, Sharpe maximising portfolio on the FTSE 100. Includes a monthly backtest and robust data fallbacks.
+Reproducible Python project that builds a long-only, ESG constrained, Sharpe maximising portfolio on the FTSE 100. Includes a monthly backtest and robust data fallbacks.
 
-## Results snapshot (full window)
+## Performance Summary (Feb 2022–Aug 2025)
 | Metric | Portfolio | Benchmark (FTSE) |
 |---|---:|---:|
 | Annual return | **21.22%** | 7.01% |
@@ -11,7 +11,7 @@ Reproducible Colab project that builds a long-only, ESG constrained, Sharpe maxi
 | Cum. return | **67.05%** | 19.81% |
 | Hit ratio | **68.75%** | 59.38% |
 
-## Results charts
+## Results Charts
 
 <p align="center">
   <img src="plots/returns.png" alt="Cumulative returns — growth of £1" width="85%">
@@ -31,12 +31,7 @@ Reproducible Colab project that builds a long-only, ESG constrained, Sharpe maxi
 - ESG score: Yahoo sustainability when available, otherwise inverse P/E scaled to 0–100
 - Constraints: long-only, sum of weights = 1, per name cap 5%, ESG floor at median, optional sector caps
 - Estimators: monthly returns, annualised μ, Ledoit–Wolf shrinkage Σ, PSD fix + jitter
-- Solvers: cvxpy (ESG and entropy tilts, optional turnover term, sector caps) and PyPortfolioOpt (max-Sharpe with ESG floor and per name caps)
-
-## Reproduce in Colab
-!python /content/esg_portfolio.py --solver cvxpy --sector_cap 0.25 --lambda_to 0.005
-
-(Then run Steps 8 and 9 to build metrics and plots)
+- Solvers: cvxpy (ESG and entropy tilts, optional turnover term, sector caps) and PyPortfolioOpt (max Sharpe with ESG floor and per name caps)
 
 ## Notes
 
@@ -45,7 +40,7 @@ Reproducible Colab project that builds a long-only, ESG constrained, Sharpe maxi
 - FTSE 100 universe (Wikipedia with a static fallback), some survivorship bias
 - Drop names with >10% missing, fill small gaps (≤5 days) forward/back
 
-### ESG proxy
+### ESG Proxy
 - Prefer Yahoo sustainability metrics when available, otherwise use inverse trailing P/E
 - P/E median attributed if missing, winsorised to [3, 40], then scaled to 0–100
 - Portfolio must meet an ESG floor at the median score
@@ -69,4 +64,14 @@ Reproducible Colab project that builds a long-only, ESG constrained, Sharpe maxi
 - Results can change as vendors revise data
 
 ### Reproducibility
-- All timestamps are Europe/London. Outputs may update as Yahoo data changes
+- Backtest window: Feb 2022 – Aug 2025
+
+- Data window: Jan 2022 – Aug 2025
+
+- Timezone and timestamps: Europe/London, month end snapshots.
+
+- Data provenance: Yahoo Finance. Outputs may change if the vendor revises historical prices or constituents.
+
+- Environment: Runs in any standard Python setup
+
+- Rerun guidance: Execute the same pipeline using the date windows above. For model/constraint parameters, refer to the Optimisation section 
